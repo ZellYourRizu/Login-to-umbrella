@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOG IN TO UMBRELLA</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--logo-size:280px}
+
+body{
+    font-family:'Poppins',sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#000;
+    overflow:hidden;
+    color:#fff;
+}
+
+/* LOADER */
+#loader{
+    position:fixed;
+    inset:0;
+    background:#000;
+    z-index:999;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.loader-content{
+    text-align:center;
+    font-family:'Orbitron';
+    color:red;
+}
+
+.progress-bar{
+    width:260px;
+    height:6px;
+    background:rgba(255,0,0,0.2);
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:20px;
+}
+
+.progress{
+    height:100%;
+    width:0%;
+    background:red;
+    transition:width .3s;
+}
+
+.hide-loader{
+    animation:fadeOut 1s forwards;
+}
+
+@keyframes fadeOut{
+    to{opacity:0;visibility:hidden}
+}
+
+/* BACKGROUND */
+.bg,.overlay,.grid,.scan{position:fixed;inset:0}
+
+.bg{
+    background:radial-gradient(circle,#220000,#000);
+    animation:pulseBg 6s infinite alternate;
+}
+
+.overlay{background:linear-gradient(120deg,rgba(255,0,0,0.1),transparent)}
+
+.grid{
+    background:
+    linear-gradient(rgba(255,0,0,0.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,0,0,0.05) 1px,transparent 1px);
+    background-size:40px 40px;
+}
+
+.scan{
+    background:repeating-linear-gradient(to bottom,rgba(255,0,0,0.05) 1px,transparent 4px);
+    animation:scan 6s linear infinite;
+}
+
+/* ANIMATION */
+@keyframes pulseBg{0%{filter:brightness(.8)}100%{filter:brightness(1.2)}}
+@keyframes scan{from{background-position:0 0}to{background-position:0 100px}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shake{
+25%{transform:translateX(-6px)}
+50%{transform:translateX(6px)}
+75%{transform:translateX(-6px)}
+}
+
+/* LOGIN */
+.login-container{
+    width:900px;
+    height:500px;
+    display:flex;
+    border-radius:20px;
+    overflow:hidden;
+    backdrop-filter:blur(15px);
+    background:rgba(10,0,0,0.85);
+    box-shadow:0 0 60px rgba(255,0,0,0.3);
+    z-index:10;
+    opacity:0;
+    animation:fadeInUp 1.5s ease forwards;
+    animation-delay:1.5s;
+}
+
+.error{
+    animation:shake .4s;
+    box-shadow:0 0 25px red;
+}
+
+.left{flex:1;padding:50px}
+
+.left h3{
+    color:red;
+    font-family:'Orbitron';
+    letter-spacing:2px;
+}
+
+.left h2{margin:40px 0 20px}
+
+.input-box input{
+    width:100%;
+    padding:12px;
+    border-radius:20px;
+    border:1px solid rgba(255,0,0,0.3);
+    background:#000;
+    color:#fff;
+    margin-bottom:15px;
+    transition:.3s;
+}
+
+.input-box input:focus{
+    border-color:red;
+    box-shadow:0 0 10px red;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:14px;
+    border-radius:20px;
+    background:red;
+    color:#fff;
+    border:none;
+    cursor:pointer;
+    transition:.2s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px red;
+}
+
+button:active{
+    transform:scale(.97);
+}
+
+/* NOTIF */
+.notif{
+    margin-top:15px;
+    padding:12px;
+    border-radius:10px;
+    font-size:14px;
+    opacity:0;
+    transform:translateY(10px);
+    transition:.4s;
+}
+
+.notif.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.notif.success{color:lime;border:1px solid lime}
+.notif.error{color:red;border:1px solid red}
+
+/* RIGHT */
+.right{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.right img{
+    width:var(--logo-size);
+    animation:floatLogo 4s infinite;
+}
+
+@keyframes floatLogo{
+    50%{transform:translateY(-10px)}
+}
+
+.small{margin-top:10px;color:#777}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+    <div class="loader-content">
+        <h1>UMBRELLA SYSTEM</h1>
+        <p id="loadingText">Initializing...</p>
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+    </div>
+</div>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+<div class="grid"></div>
+<div class="scan"></div>
+
+<div class="login-container" id="container">
+
+<div class="left">
+<h3>UMBRELLA</h3>
+<h2>Secure Access</h2>
+
+<div class="input-box">
+<input type="text" id="username" placeholder="Agent ID">
+</div>
+
+<div class="input-box">
+<input type="password" id="password" placeholder="Access Code">
+</div>
+
+<button id="initializeBtn">INITIALIZE</button>
+
+<div id="notif" class="notif"></div>
+
+<p class="small">Unauthorized access is prohibited</p>
+</div>
+
+<div class="right">
+<img src="https://image2url.com/r2/default/images/1775030108963-42878e89-fae2-428d-955c-b487bdb11992.png">
+</div>
+
+</div>
+
+<script>
+// LOADER
+const progress=document.getElementById("progress");
+const loader=document.getElementById("loader");
+const text=document.getElementById("loadingText");
+
+const messages=[
+"Initializing system...",
+"Loading security...",
+"Connecting database...",
+"Decrypting access...",
+"Launching interface..."
+];
+
+let p=0,i=0;
+
+let load=setInterval(()=>{
+    p+=Math.random()*15;
+    if(p>100)p=100;
+
+    progress.style.width=p+"%";
+
+    if(p>i*20 && i<messages.length){
+        text.innerText=messages[i++];
+    }
+
+    if(p===100){
+        clearInterval(load);
+        setTimeout(()=>loader.classList.add("hide-loader"),500);
+    }
+},250);
+
+// LOGIN
+const users=[
+{username:"Yulian Fanda",password:"take me back"},
+{username:"RizzelLs",password:"riski0852"},
+{username:"agent01",password:"secure123"}
+];
+
+const btn=document.getElementById("initializeBtn");
+const username=document.getElementById("username");
+const password=document.getElementById("password");
+const notif=document.getElementById("notif");
+const container=document.getElementById("container");
+
+function showNotif(msg,type){
+    notif.innerText=msg;
+    notif.className="notif show "+type;
+    setTimeout(()=>notif.classList.remove("show"),2500);
+}
+
+btn.onclick=()=>{
+    let u=username.value.trim();
+    let p=password.value.trim();
+
+    let valid=users.find(x=>x.username===u && x.password===p);
+
+    if(valid){
+        showNotif("ACCESS GRANTED — "+u,"success");
+        setTimeout(()=>window.location.href="https://www.pinterest.com/",1500);
+    }else{
+        showNotif("ACCESS DENIED","error");
+        container.classList.add("error");
+        setTimeout(()=>container.classList.remove("error"),500);
+    }
+}
+</script>
+
+</body>
+</html>
