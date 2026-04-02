@@ -111,7 +111,8 @@ body{
     animation-delay:1.5s;
 }
 
-.error{
+/* FIX: pisahkan class error */
+.container-error{
     animation:shake .4s;
     box-shadow:0 0 25px red;
 }
@@ -172,6 +173,8 @@ button:active{
     opacity:0;
     transform:translateY(10px);
     transition:.4s;
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(5px);
 }
 
 .notif.show{
@@ -179,8 +182,16 @@ button:active{
     transform:translateY(0);
 }
 
-.notif.success{color:lime;border:1px solid lime}
-.notif.error{color:red;border:1px solid red}
+/* FIX: class dipisah */
+.notif-success{
+    color:lime;
+    border:1px solid lime;
+}
+
+.notif-error{
+    color:red;
+    border:1px solid red;
+}
 
 /* RIGHT */
 .right{
@@ -296,7 +307,7 @@ const container=document.getElementById("container");
 
 function showNotif(msg,type){
     notif.innerText=msg;
-    notif.className="notif show "+type;
+    notif.className="notif show notif-"+type;
     setTimeout(()=>notif.classList.remove("show"),2500);
 }
 
@@ -311,8 +322,8 @@ btn.onclick=()=>{
         setTimeout(()=>window.location.href="https://www.pinterest.com/",1500);
     }else{
         showNotif("ACCESS DENIED","error");
-        container.classList.add("error");
-        setTimeout(()=>container.classList.remove("error"),500);
+        container.classList.add("container-error");
+        setTimeout(()=>container.classList.remove("container-error"),500);
     }
 }
 </script>
